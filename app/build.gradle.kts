@@ -43,6 +43,12 @@ android {
 
 dependencies {
 
+    implementation(project(":core-database"))
+    implementation(project(":core-network"))
+    implementation(project(":feature:movie-list"))
+    implementation(project(":feature:movie-details"))
+    implementation(project(":feature:bookmarks"))
+
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.activity.compose)
@@ -69,10 +75,5 @@ dependencies {
     implementation(libs.hilt.android)
     ksp(libs.hilt.compiler)
     implementation(libs.hilt.navigation.compose)
-
-    // Retrofit & OkHttp
-    implementation(libs.retrofit)
-    implementation(libs.converter.gson)
-    implementation(libs.logging.interceptor)
 
 }
