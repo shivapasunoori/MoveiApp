@@ -18,5 +18,8 @@ data class Movie(
     val description: String,
     val releaseDate: String,
     val rating: Double,
-    val posterUrl: String
+    val posterUrl: String,
+    val genre: String?,
+    val director: String?,
+    val cast: String?
 )

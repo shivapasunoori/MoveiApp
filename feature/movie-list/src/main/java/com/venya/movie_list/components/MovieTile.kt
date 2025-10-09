@@ -143,6 +143,9 @@ fun MovieTilePreview() {
         rating = 8.8,
         posterUrl = "https://m.media-amazon.com/images/I/51s+4G+P7-L._AC_.jpg",
         description = "A thief who steals corporate secrets through the use of dream-sharing technology is given the inverse task of planting an idea into the mind of a C.E.O.",
+        genre = "Action, Sci-Fi, Thriller",
+        director = "Christopher Nolan",
+        cast = "Leonardo DiCaprio, Joseph Gordon-Levitt, Ellen Page"
     )
 
     MovieTile(

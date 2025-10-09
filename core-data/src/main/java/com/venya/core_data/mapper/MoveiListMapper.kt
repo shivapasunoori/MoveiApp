@@ -23,6 +23,9 @@ fun MovieDto.toMovie(): Movie {
         releaseDate = Utils.convertTimestampToDateLegacy(releaseDate?:0),
         rating = rating?.imdb ?:0.0,
         posterUrl = posterUrl.orEmpty(),
-        description = description.orEmpty()
+        description = description.orEmpty(),
+        genre = genre?.joinToString(", ").orEmpty(),
+        director = director,
+        cast = cast?.joinToString(", ").orEmpty()
     )
 }
