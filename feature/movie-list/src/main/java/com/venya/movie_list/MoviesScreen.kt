@@ -25,6 +25,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.venya.core_domain.model.Movie
 import com.venya.movie_list.components.MovieSearchTextField
 import com.venya.movie_list.components.MovieTile
 
@@ -52,7 +53,12 @@ fun MoviesScreen(
     MovieScreenLocal(
         state = state.value,
         onMovieClick = onMovieClick,
-        onBookMarkClick = onBookMarkClick,
+        onBookMarkClick = { isBookmarked, it ->
+            viewModel.updateBookmark(
+                isBookmarked = isBookmarked,
+                movie = it
+            )
+        },
         onQueryChanged = {
             viewModel.onQueryChange(it)
         }
@@ -64,7 +70,7 @@ fun MoviesScreen(
 fun MovieScreenLocal(
     state: MovieListState,
     onMovieClick: (String) -> Unit,
-    onBookMarkClick: () -> Unit,
+    onBookMarkClick: (isBookmarked: Boolean, movie: Movie) -> Unit,
     onQueryChanged: (String) -> Unit = { _ -> }
 ) {
     val listState = rememberLazyListState()
@@ -108,7 +114,7 @@ fun MovieScreenLocal(
 
             Spacer(modifier = Modifier.padding(8.dp))
 
-            if(state.isLoading){
+            if (state.isLoading) {
                 Box(
                     modifier = Modifier.fillMaxSize(),
                     contentAlignment = Alignment.Center
@@ -128,8 +134,11 @@ fun MovieScreenLocal(
                         onClick = {
                             onMovieClick(movie.id)
                         },
-                        onBookmarkClick = {
-                            onBookMarkClick()
+                        onBookMarkUpdate = {
+                            onBookMarkClick(
+                                true,
+                                movie
+                            )
                         }
                     )
                 }
@@ -144,6 +153,7 @@ fun MovieScreenPreview() {
     MovieScreenLocal(
         state = MovieListState(),
         onMovieClick = {},
-        onBookMarkClick = {}
+        onBookMarkClick = { _, _ ->
+        }
     )
 }

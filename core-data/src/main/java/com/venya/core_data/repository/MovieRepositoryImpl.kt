@@ -1,10 +1,14 @@
 package com.venya.core_data.repository
 
 import com.venya.core_data.mapper.toMovie
+import com.venya.core_database.dao.BookMarkMoviesDao
+import com.venya.core_database.model.BookMarkedMovie
 import com.venya.core_domain.model.Movie
 import com.venya.core_domain.repository.MovieRepository
 import com.venya.core_network.api.MovieApiService
 import com.venya.core_network.dto.MovieDto
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.map
 import javax.inject.Inject
 
 /**
@@ -20,9 +24,9 @@ import javax.inject.Inject
  * Created by Shiva Pasunoori on 09-10-2025.
  */
 class MovieRepositoryImpl @Inject constructor(
-    private val apiService: MovieApiService
-) : MovieRepository
-{
+    private val apiService: MovieApiService,
+    private val bookMarkMoviesDao: BookMarkMoviesDao
+) : MovieRepository {
     override suspend fun getMovies(): List<Movie> {
         val moviesList: List<MovieDto> = apiService.getMovies()
         return moviesList.map {
@@ -33,5 +37,38 @@ class MovieRepositoryImpl @Inject constructor(
     override suspend fun getMovieDetails(id: String): Movie {
         val movieDto: MovieDto = apiService.getMovieDetails(id)
         return movieDto.toMovie()
+    }
+
+    override suspend fun addMovieToBookMarks(movie: Movie) {
+        val bookMarkedMovie = BookMarkedMovie(
+            id = movie.id,
+            title = movie.title,
+            releaseDate = movie.releaseDate,
+            posterUrl = movie.posterUrl,
+            rating = movie.rating,
+        )
+        bookMarkMoviesDao.addMovieToBookMarks(movie = bookMarkedMovie)
+    }
+
+    override suspend fun removeMovieFromBookMarks(movieId: String) {
+        bookMarkMoviesDao.deleteMovieFromBookMarks(movieId)
+    }
+
+    override suspend fun fetchBookmarkedMovies(): Flow<List<Movie>> {
+        return bookMarkMoviesDao.getBookMarkedMovies().map { movies ->
+            movies.map {
+                Movie(
+                    id = it.id,
+                    title = it.title,
+                    releaseDate = it.releaseDate,
+                    posterUrl = it.posterUrl,
+                    rating = it.rating,
+                    director = "",
+                    description = "",
+                    genre = "",
+                    cast = ""
+                )
+            }
+        }
     }
 }

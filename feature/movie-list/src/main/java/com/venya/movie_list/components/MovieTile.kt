@@ -51,7 +51,7 @@ fun MovieTile(
     movie: Movie,
     isBookmarked: Boolean,
     onClick: () -> Unit,
-    onBookmarkClick: () -> Unit,
+    onBookMarkUpdate: () -> Unit,
 )
 {
     Card(
@@ -117,7 +117,7 @@ fun MovieTile(
 
             // Bookmark Icon - Top Right Corner
             IconButton(
-                onClick = onBookmarkClick,
+                onClick = onBookMarkUpdate,
                 modifier = Modifier
                     .align(Alignment.TopEnd)
                     .size(40.dp)
@@ -152,6 +152,6 @@ fun MovieTilePreview() {
         movie = sampleMovie,
         isBookmarked = true,
         onClick = {},
-        onBookmarkClick = {}
+        onBookMarkUpdate = {}
     )
 }

@@ -1,6 +1,7 @@
 package com.venya.core_domain.repository
 
 import com.venya.core_domain.model.Movie
+import kotlinx.coroutines.flow.Flow
 
 /**
  * Copyright (c) 2025 Your Volta Services Pvt Ltd- All rights reserved.
@@ -19,4 +20,10 @@ interface MovieRepository
     suspend fun getMovies(): List<Movie>
 
     suspend fun getMovieDetails(id: String): Movie
+
+    suspend fun addMovieToBookMarks(movie: Movie)
+
+    suspend fun removeMovieFromBookMarks(movieId: String)
+
+    suspend fun fetchBookmarkedMovies(): Flow<List<Movie>>
 }

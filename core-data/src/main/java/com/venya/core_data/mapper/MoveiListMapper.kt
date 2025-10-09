@@ -1,6 +1,7 @@
 package com.venya.core_data.mapper
 
 import com.venya.core_common.Utils
+import com.venya.core_database.model.BookMarkedMovie
 import com.venya.core_domain.model.Movie
 import com.venya.core_network.dto.MovieDto
 
@@ -27,5 +28,15 @@ fun MovieDto.toMovie(): Movie {
         genre = genre?.joinToString(", ").orEmpty(),
         director = director,
         cast = cast?.joinToString(", ").orEmpty()
+    )
+}
+
+fun MovieDto.toBookMarkedMovie(): BookMarkedMovie {
+    return BookMarkedMovie(
+        id = id.orEmpty(),
+        title = title.orEmpty(),
+        releaseDate = Utils.convertTimestampToDateLegacy(releaseDate?:0),
+        rating = rating?.imdb?.toString() ?: "0.0",
+        poster = posterUrl.orEmpty()
     )
 }

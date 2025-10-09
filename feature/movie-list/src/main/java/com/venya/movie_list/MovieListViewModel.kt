@@ -2,8 +2,11 @@ package com.venya.movie_list
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.venya.core_domain.model.Movie
+import com.venya.core_domain.usecase.AddMovieToBookMarksUseCase
 import com.venya.core_domain.usecase.GetMovieDetailsUseCase
 import com.venya.core_domain.usecase.GetMovieListUseCase
+import com.venya.core_domain.usecase.RemoveMovieFromBookMarksUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -29,7 +32,9 @@ import javax.inject.Inject
 @HiltViewModel
 class MovieListViewModel @Inject constructor(
     private val getMovieListUseCase: GetMovieListUseCase,
-    private val getMovieDetailsUseCase: GetMovieDetailsUseCase
+    private val getMovieDetailsUseCase: GetMovieDetailsUseCase,
+    private val addMovieToBookMarksUseCase: AddMovieToBookMarksUseCase,
+    private val removeMovieFromBookMarksUseCase: RemoveMovieFromBookMarksUseCase
 ) : ViewModel()
 {
     val _movieListState = MutableStateFlow(MovieListState())
@@ -105,6 +110,30 @@ class MovieListViewModel @Inject constructor(
 
         _movieListState.update {
             it.copy(filteredMovies = filteredList)
+        }
+    }
+
+    internal fun updateBookmark(isBookmarked: Boolean,movie: Movie)
+    {
+        if(isBookmarked){
+            removeMovieFromBookMarks(movie.id)
+        }
+        else{
+            addMovieToBookMarks(movie)
+        }
+    }
+
+    internal fun addMovieToBookMarks(movie: Movie)
+    {
+        viewModelScope.launch(Dispatchers.IO)  {
+            addMovieToBookMarksUseCase(movie)
+        }
+    }
+
+    internal fun removeMovieFromBookMarks(movieId: String)
+    {
+        viewModelScope.launch(Dispatchers.IO)  {
+            removeMovieFromBookMarksUseCase(movieId)
         }
     }
 }

@@ -39,6 +39,7 @@ dependencies {
     implementation(project(":core-network"))
     implementation(project(":core-domain"))
     implementation(project(":core-common"))
+    implementation(project(":core-database"))
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)
     implementation(libs.material)
