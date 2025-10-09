@@ -27,7 +27,7 @@ interface BookMarkMoviesDao
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun addMovieToBookMarks(movie: BookMarkedMovie)
 
-    @Query("SELECT * FROM bookmarked_movies WHERE id = :movieId")
+    @Query("DELETE FROM bookmarked_movies WHERE id = :movieId")
     suspend fun deleteMovieFromBookMarks(movieId: String)
 
     @Query("SELECT * FROM bookmarked_movies")

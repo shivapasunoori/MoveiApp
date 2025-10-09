@@ -1,8 +1,11 @@
 package com.venya.core_data.di
 
 import com.venya.core_domain.repository.MovieRepository
+import com.venya.core_domain.usecase.AddMovieToBookMarksUseCase
+import com.venya.core_domain.usecase.GetLocalBookMarkedMovieListUseCase
 import com.venya.core_domain.usecase.GetMovieDetailsUseCase
 import com.venya.core_domain.usecase.GetMovieListUseCase
+import com.venya.core_domain.usecase.RemoveMovieFromBookMarksUseCase
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -35,5 +38,23 @@ class UseCaseModule {
     @Singleton
     fun provideGetMovieDetailsUseCase(movieRepository: MovieRepository): GetMovieDetailsUseCase {
         return GetMovieDetailsUseCase(movieRepository)
+    }
+
+    @Provides
+    @Singleton
+    fun provideAddMovieToBookmarksUseCase(movieRepository: MovieRepository): AddMovieToBookMarksUseCase {
+        return AddMovieToBookMarksUseCase(movieRepository)
+    }
+
+    @Provides
+    @Singleton
+    fun provideRemoveMovieFromBookmarksUseCase(movieRepository: MovieRepository): RemoveMovieFromBookMarksUseCase {
+        return RemoveMovieFromBookMarksUseCase(movieRepository)
+    }
+
+    @Provides
+    @Singleton
+    fun provideFetchBookmarkedMoviesUseCase(movieRepository: MovieRepository): GetLocalBookMarkedMovieListUseCase {
+        return GetLocalBookMarkedMovieListUseCase(movieRepository)
     }
 }

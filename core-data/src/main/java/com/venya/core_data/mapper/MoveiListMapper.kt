@@ -30,13 +30,3 @@ fun MovieDto.toMovie(): Movie {
         cast = cast?.joinToString(", ").orEmpty()
     )
 }
-
-fun MovieDto.toBookMarkedMovie(): BookMarkedMovie {
-    return BookMarkedMovie(
-        id = id.orEmpty(),
-        title = title.orEmpty(),
-        releaseDate = Utils.convertTimestampToDateLegacy(releaseDate?:0),
-        rating = rating?.imdb?.toString() ?: "0.0",
-        poster = posterUrl.orEmpty()
-    )
-}

@@ -1,6 +1,7 @@
 package com.venya.core_data.di
 
 import com.venya.core_data.repository.MovieRepositoryImpl
+import com.venya.core_database.dao.BookMarkMoviesDao
 import com.venya.core_domain.repository.MovieRepository
 import com.venya.core_network.api.MovieApiService
 import dagger.Module
@@ -28,8 +29,8 @@ class RepositoryModule {
 
     @Provides
     @Singleton
-    fun provideMovieRepository(apiService: MovieApiService): MovieRepository
+    fun provideMovieRepository(apiService: MovieApiService,bookMarkMoviesDao: BookMarkMoviesDao): MovieRepository
     {
-        return MovieRepositoryImpl(apiService)
+        return MovieRepositoryImpl(apiService,bookMarkMoviesDao)
     }
 }

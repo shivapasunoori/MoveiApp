@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.room.Database
 import androidx.room.RoomDatabase
 import com.venya.core_database.dao.BookMarkMoviesDao
+import com.venya.core_database.model.BookMarkedMovie
 
 /**
  * Copyright (c) 2025 Your Volta Services Pvt Ltd- All rights reserved.
@@ -19,7 +20,7 @@ import com.venya.core_database.dao.BookMarkMoviesDao
  */
 
 @Database(
-    entities = [BookMarkMoviesDao::class],
+    entities = [BookMarkedMovie::class],
     version = 1,
     exportSchema = false
 )
