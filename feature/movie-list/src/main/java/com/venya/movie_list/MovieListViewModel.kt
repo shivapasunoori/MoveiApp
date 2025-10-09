@@ -79,4 +79,32 @@ class MovieListViewModel @Inject constructor(
             }
         }
     }
+
+    internal fun onQueryChange(query: String)
+    {
+        _movieListState.update {
+            it.copy(searchQuery = query)
+        }
+        filterMovies()
+    }
+
+    internal fun filterMovies()
+    {
+        val query = _movieListState.value.searchQuery.lowercase()
+        val allMovies = _movieListState.value.movies
+        if (query.isEmpty())
+        {
+            _movieListState.update {
+                it.copy(filteredMovies = allMovies)
+            }
+            return
+        }
+        val filteredList = allMovies.filter {
+            it.title.lowercase().contains(query) || it.releaseDate.lowercase().contains(query)
+        }
+
+        _movieListState.update {
+            it.copy(filteredMovies = filteredList)
+        }
+    }
 }

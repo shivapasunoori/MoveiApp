@@ -17,5 +17,7 @@ import com.venya.core_domain.model.Movie
 data class MovieListState(
     val isLoading: Boolean = false,
     val movies: List<Movie> = emptyList(),
-    val movieDetails: Movie? = null
+    val filteredMovies: List<Movie> = emptyList(),
+    val movieDetails: Movie? = null,
+    val searchQuery: String = "",
 )

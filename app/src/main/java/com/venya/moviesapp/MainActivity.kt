@@ -15,7 +15,9 @@ import com.venya.movie_detail.MovieDetailsScreen
 import com.venya.movie_list.MovieListScreen
 import com.venya.movie_list.MoviesScreen
 import com.venya.moviesapp.ui.theme.MoviesAppTheme
+import dagger.hilt.android.AndroidEntryPoint
 
+@AndroidEntryPoint
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -42,7 +44,14 @@ fun MovieApp(
         // Bookmarks Screen
 
         composable(route = "movie_list") {
-            MoviesScreen()
+            MoviesScreen(
+                onMovieClick = { movieId ->
+                    navController.navigate("movie_details/$movieId")
+                },
+                onBookMarkClick = {
+                    navController.navigate("bookmarks")
+                }
+            )
         }
 
         composable(

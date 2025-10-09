@@ -1,6 +1,32 @@
 package com.venya.movie_list
 
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Bookmark
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.venya.movie_list.components.MovieSearchTextField
+import com.venya.movie_list.components.MovieTile
 
 /**
  * Copyright (c) 2025 Your Volta Services Pvt Ltd- All rights reserved.
@@ -17,7 +43,107 @@ import androidx.compose.runtime.Composable
 
 
 @Composable
-fun MoviesScreen()
-{
+fun MoviesScreen(
+    onMovieClick: (String) -> Unit,
+    onBookMarkClick: () -> Unit,
+    viewModel: MovieListViewModel = hiltViewModel()
+) {
+    val state = viewModel.movieListState.collectAsStateWithLifecycle()
+    MovieScreenLocal(
+        state = state.value,
+        onMovieClick = onMovieClick,
+        onBookMarkClick = onBookMarkClick,
+        onQueryChanged = {
+            viewModel.onQueryChange(it)
+        }
+    )
+}
 
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun MovieScreenLocal(
+    state: MovieListState,
+    onMovieClick: (String) -> Unit,
+    onBookMarkClick: () -> Unit,
+    onQueryChanged: (String) -> Unit = { _ -> }
+) {
+    val listState = rememberLazyListState()
+
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = {
+                    Text("Movies")
+                },
+                actions = {
+                    // You can add bookmark icon here later
+                    IconButton(
+                        onClick = {
+                            onBookMarkClick
+                        }
+                    )
+                    {
+                        Icon(
+                            imageVector = Icons.Default.Bookmark,
+                            contentDescription = "Bookmarks Icon"
+                        )
+                    }
+                }
+            )
+        }
+    )
+    { paddingValues ->
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(paddingValues)
+        )
+        {
+            MovieSearchTextField(
+                searchQuery = state.searchQuery
+            )
+            {
+                onQueryChanged(it)
+            }
+
+            Spacer(modifier = Modifier.padding(8.dp))
+
+            if(state.isLoading){
+                Box(
+                    modifier = Modifier.fillMaxSize(),
+                    contentAlignment = Alignment.Center
+                ) {
+                    CircularProgressIndicator()
+                }
+            }
+
+            LazyColumn(
+                state = listState,
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                items(state.movies) { movie ->
+                    MovieTile(
+                        movie = movie,
+                        isBookmarked = false,
+                        onClick = {
+                            onMovieClick(movie.id)
+                        },
+                        onBookmarkClick = {
+                            onBookMarkClick()
+                        }
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+@Preview
+fun MovieScreenPreview() {
+    MovieScreenLocal(
+        state = MovieListState(),
+        onMovieClick = {},
+        onBookMarkClick = {}
+    )
 }
