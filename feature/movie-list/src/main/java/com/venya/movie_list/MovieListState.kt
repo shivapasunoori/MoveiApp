@@ -1,5 +1,6 @@
 package com.venya.movie_list
 
+import com.venya.core_domain.model.Movie
 
 /**
  * Copyright (c) 2025 Your Volta Services Pvt Ltd- All rights reserved.

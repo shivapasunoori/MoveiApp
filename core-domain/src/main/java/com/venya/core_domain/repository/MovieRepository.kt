@@ -1,8 +1,6 @@
-package com.venya.movie_list.usecase
+package com.venya.core_domain.repository
 
-import com.venya.movie_list.Movie
-import com.venya.movie_list.MovieRepository
-import javax.inject.Inject
+import com.venya.core_domain.model.Movie
 
 /**
  * Copyright (c) 2025 Your Volta Services Pvt Ltd- All rights reserved.
@@ -16,11 +14,9 @@ import javax.inject.Inject
 
  * Created by Shiva Pasunoori on 09-10-2025.
  */
-class GetMovieDetailsUseCase @Inject constructor(
-    private val movieRepository: MovieRepository
-)
+interface MovieRepository
 {
-    suspend operator fun invoke(movieId: String): Movie? {
-        return movieRepository.getMovieDetails(movieId)
-    }
+    suspend fun getMovies(): List<Movie>
+
+    suspend fun getMovieDetails(id: String): Movie
 }

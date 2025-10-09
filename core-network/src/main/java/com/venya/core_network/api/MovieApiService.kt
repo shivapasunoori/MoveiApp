@@ -1,5 +1,6 @@
 package com.venya.core_network.api
 
+import com.venya.core_network.dto.MovieDto
 import retrofit2.http.GET
 import retrofit2.http.Path
 
@@ -17,10 +18,10 @@ import retrofit2.http.Path
  */
 interface MovieApiService {
     @GET("movies")
-    suspend fun getMovies(): List<Movie>
+    suspend fun getMovies(): List<MovieDto>
 
     @GET("movies/{id}")
     suspend fun getMovieDetails(
         @Path("id") id: String
-    ): MovieDTO
+    ): MovieDto
 }

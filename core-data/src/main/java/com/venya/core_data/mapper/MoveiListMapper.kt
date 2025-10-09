@@ -1,9 +1,8 @@
-package com.venya.movie_list
+package com.venya.core_data.mapper
 
-import com.venya.core_network.api.MovieApiService
+import com.venya.core_common.Utils
+import com.venya.core_domain.model.Movie
 import com.venya.core_network.dto.MovieDto
-import com.venya.movie_list.data.mapper.toMovie
-import javax.inject.Inject
 
 /**
  * Copyright (c) 2025 Your Volta Services Pvt Ltd- All rights reserved.
@@ -17,19 +16,13 @@ import javax.inject.Inject
 
  * Created by Shiva Pasunoori on 09-10-2025.
  */
-class MovieRepositoryImpl @Inject constructor(
-    private val apiService: MovieApiService
-) : MovieRepository
-{
-    override suspend fun getMovies(): List<Movie> {
-        val moviesList: List<MovieDto> = apiService.getMovies()
-        return moviesList.map {
-            it.toMovie()
-        }
-    }
-
-    override suspend fun getMovieDetails(id: String): Movie {
-        val movieDto: MovieDto = apiService.getMovieDetails(id)
-        return movieDto.toMovie()
-    }
+fun MovieDto.toMovie(): Movie {
+    return Movie(
+        id = id.orEmpty(),
+        title = title.orEmpty(),
+        releaseDate = Utils.convertTimestampToDateLegacy(releaseDate?:0),
+        rating = rating?.imdb ?:0.0,
+        posterUrl = posterUrl.orEmpty(),
+        description = description.orEmpty()
+    )
 }

@@ -1,12 +1,12 @@
 package com.venya.movie_list
 
+import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.venya.movie_list.presentation.MovieListViewModel
 
 /**
  * Copyright (c) 2025 Your Volta Services Pvt Ltd- All rights reserved.
@@ -21,20 +21,23 @@ import com.venya.movie_list.presentation.MovieListViewModel
  * Created by Shiva Pasunoori on 09-10-2025.
  */
 @Composable
-fun MovieListScreen(
-    viewModel: MovieListViewModel = hiltViewModel()
-)
+fun MovieListScreen()
 {
-    val state by viewModel.movieListState.collectAsStateWithLifecycle()
-
-    LaunchedEffect(Unit)
-    {
-        viewModel.loadMovies()
-    }
+//    val movieListViewModel: MovieListViewModel = hiltViewModel()
+//    val state by movieListViewModel.movieListState.collectAsStateWithLifecycle()
+//
+//    LaunchedEffect(Unit)
+//    {
+//        movieListViewModel.loadMovies()
+//    }
+//
+//    MovieListScreenLocal(state = state)
 }
 
 @Composable
-fun MovieListScreenLocal()
+fun MovieListScreenLocal(
+    state: MovieListState
+)
 {
 
 }
@@ -43,5 +46,7 @@ fun MovieListScreenLocal()
 @Composable
 fun MovieListScreenPreview()
 {
-    MovieListScreenLocal()
+    MovieListScreenLocal(
+        state = MovieListState()
+    )
 }

@@ -1,6 +1,4 @@
-package com.venya.movie_list
-
-import com.venya.core_network.dto.MovieDto
+package com.venya.core_domain.model
 
 /**
  * Copyright (c) 2025 Your Volta Services Pvt Ltd- All rights reserved.
@@ -14,9 +12,11 @@ import com.venya.core_network.dto.MovieDto
 
  * Created by Shiva Pasunoori on 09-10-2025.
  */
-interface MovieRepository
-{
-    suspend fun getMovies(): List<Movie>
-
-    suspend fun getMovieDetails(id: String): Movie
-}
+data class Movie(
+    val id: String,
+    val title: String,
+    val description: String,
+    val releaseDate: String,
+    val rating: Double,
+    val posterUrl: String
+)

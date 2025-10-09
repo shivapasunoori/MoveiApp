@@ -1,4 +1,7 @@
-package com.venya.movie_list
+package com.venya.core_domain.usecase
+
+import com.venya.core_domain.model.Movie
+import com.venya.core_domain.repository.MovieRepository
 
 /**
  * Copyright (c) 2025 Your Volta Services Pvt Ltd- All rights reserved.
@@ -12,11 +15,11 @@ package com.venya.movie_list
 
  * Created by Shiva Pasunoori on 09-10-2025.
  */
-data class Movie(
-    val id: String,
-    val title: String,
-    val description: String,
-    val releaseDate: String,
-    val rating: Double,
-    val posterUrl: String
+class GetMovieListUseCase (
+    private val movieRepository: MovieRepository
 )
+{
+    suspend operator fun invoke(): List<Movie> {
+        return movieRepository.getMovies()
+    }
+}

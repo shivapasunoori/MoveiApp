@@ -1,8 +1,7 @@
-package com.venya.movie_list.data.mapper
+package com.venya.core_domain.usecase
 
-import com.venya.core_common.Utils
-import com.venya.core_network.dto.MovieDto
-import com.venya.movie_list.Movie
+import com.venya.core_domain.model.Movie
+import com.venya.core_domain.repository.MovieRepository
 
 /**
  * Copyright (c) 2025 Your Volta Services Pvt Ltd- All rights reserved.
@@ -16,13 +15,11 @@ import com.venya.movie_list.Movie
 
  * Created by Shiva Pasunoori on 09-10-2025.
  */
-fun MovieDto.toMovie(): Movie {
-    return Movie(
-        id = id.orEmpty(),
-        title = title.orEmpty(),
-        releaseDate = Utils.convertTimestampToDateLegacy(releaseDate?:0),
-        rating = rating?.imdb ?:0.0,
-        posterUrl = posterUrl.orEmpty(),
-        description = description.orEmpty()
-    )
+class GetMovieDetailsUseCase(
+    private val movieRepository: MovieRepository
+)
+{
+    suspend operator fun invoke(movieId: String): Movie? {
+        return movieRepository.getMovieDetails(movieId)
+    }
 }

@@ -36,13 +36,16 @@ android {
 
 dependencies {
 
-    implementation(project(":core-network"))
-    implementation(project(":core-common"))
+    implementation(project(":core-domain"))
+    implementation(project(":core-data"))
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)
     implementation(libs.material)
+    implementation(libs.androidx.activity.compose)
+    implementation(libs.androidx.material3)
     implementation(libs.androidx.compose.ui.tooling.preview)
+    implementation(libs.androidx.compose.material3)
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
@@ -52,8 +55,8 @@ dependencies {
 
     // Hilt dependencies
     implementation(libs.hilt.android)
-    debugImplementation(libs.androidx.compose.ui.tooling)
     ksp(libs.hilt.compiler)
     implementation(libs.hilt.navigation.compose)
-    implementation(libs.gson)
+
+    debugImplementation(libs.androidx.compose.ui.tooling)
 }

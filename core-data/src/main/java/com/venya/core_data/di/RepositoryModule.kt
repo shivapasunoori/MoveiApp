@@ -1,8 +1,13 @@
-package com.venya.movie_list.usecase
+package com.venya.core_data.di
 
-import com.venya.movie_list.Movie
-import com.venya.movie_list.MovieRepository
-import javax.inject.Inject
+import com.venya.core_data.repository.MovieRepositoryImpl
+import com.venya.core_domain.repository.MovieRepository
+import com.venya.core_network.api.MovieApiService
+import dagger.Module
+import dagger.Provides
+import dagger.hilt.InstallIn
+import dagger.hilt.components.SingletonComponent
+import javax.inject.Singleton
 
 /**
  * Copyright (c) 2025 Your Volta Services Pvt Ltd- All rights reserved.
@@ -16,11 +21,15 @@ import javax.inject.Inject
 
  * Created by Shiva Pasunoori on 09-10-2025.
  */
-class LoadMovieListUseCase @Inject constructor(
-    private val movieRepository: MovieRepository
-)
-{
-    suspend operator fun invoke(): List<Movie> {
-        return movieRepository.getMovies()
+
+@Module
+@InstallIn(SingletonComponent::class)
+class RepositoryModule {
+
+    @Provides
+    @Singleton
+    fun provideMovieRepository(apiService: MovieApiService): MovieRepository
+    {
+        return MovieRepositoryImpl(apiService)
     }
 }

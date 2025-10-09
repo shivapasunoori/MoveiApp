@@ -1,10 +1,9 @@
-package com.venya.movie_list.presentation
+package com.venya.movie_list
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.venya.movie_list.usecase.LoadMovieListUseCase
-import com.venya.movie_list.MovieListState
-import com.venya.movie_list.usecase.GetMovieDetailsUseCase
+import com.venya.core_domain.usecase.GetMovieDetailsUseCase
+import com.venya.core_domain.usecase.GetMovieListUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -29,12 +28,16 @@ import javax.inject.Inject
 
 @HiltViewModel
 class MovieListViewModel @Inject constructor(
-    private val loadMovieListUseCase: LoadMovieListUseCase,
+    private val getMovieListUseCase: GetMovieListUseCase,
     private val getMovieDetailsUseCase: GetMovieDetailsUseCase
 ) : ViewModel()
 {
     val _movieListState = MutableStateFlow(MovieListState())
     val movieListState: StateFlow<MovieListState> = _movieListState.asStateFlow()
+
+    init {
+        loadMovies()
+    }
 
 
     internal fun loadMovies()
@@ -44,7 +47,7 @@ class MovieListViewModel @Inject constructor(
                 it.copy(isLoading = true)
             }
             try{
-                val movies = loadMovieListUseCase()
+                val movies = getMovieListUseCase()
                 _movieListState.update {
                     it.copy(isLoading = false, movies = movies)
                 }

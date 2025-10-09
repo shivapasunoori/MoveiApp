@@ -1,4 +1,4 @@
-package com.venya.core_domain
+package com.venya.core_data
 
 import org.junit.Test
 
