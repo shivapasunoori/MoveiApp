@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.venya.core_domain.model.Movie
 import com.venya.core_domain.usecase.AddMovieToBookMarksUseCase
+import com.venya.core_domain.usecase.GetLocalBookMarkedMovieListUseCase
 import com.venya.core_domain.usecase.GetMovieDetailsUseCase
 import com.venya.core_domain.usecase.GetMovieListUseCase
 import com.venya.core_domain.usecase.RemoveMovieFromBookMarksUseCase
@@ -12,6 +13,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -35,15 +37,11 @@ class MovieListViewModel @Inject constructor(
     private val getMovieListUseCase: GetMovieListUseCase,
     private val getMovieDetailsUseCase: GetMovieDetailsUseCase,
     private val addMovieToBookMarksUseCase: AddMovieToBookMarksUseCase,
-    private val removeMovieFromBookMarksUseCase: RemoveMovieFromBookMarksUseCase
+    private val removeMovieFromBookMarksUseCase: RemoveMovieFromBookMarksUseCase,
+    private val getLocalBookMarkedMovieListUseCase: GetLocalBookMarkedMovieListUseCase
 ) : ViewModel() {
     val _movieListState = MutableStateFlow(MovieListState())
     val movieListState: StateFlow<MovieListState> = _movieListState.asStateFlow()
-
-    init {
-        loadMovies()
-    }
-
 
     internal fun loadMovies() {
         viewModelScope.launch(Dispatchers.IO) {
@@ -51,7 +49,7 @@ class MovieListViewModel @Inject constructor(
                 it.copy(isLoading = true)
             }
             try {
-                getMovieListUseCase().collectLatest { movies ->
+                getMovieListUseCase().collect { movies ->
                     _movieListState.update {
                         it.copy(isLoading = false, movies = movies, filteredMovies = movies)
                     }
@@ -134,6 +132,26 @@ class MovieListViewModel @Inject constructor(
                 it.copy(
                     movieDetails = _movieListState.value.movieDetails?.copy(isBookMarked = false)
                 )
+            }
+        }
+    }
+
+    internal fun fetchBookmarkedMovies()
+    {
+        viewModelScope.launch(Dispatchers.IO) {
+            _movieListState.update {
+                it.copy(isLoading = true)
+            }
+            try {
+                getLocalBookMarkedMovieListUseCase().collectLatest { movies ->
+                    _movieListState.update {
+                        it.copy(isLoading = false, movies = movies)
+                    }
+                }
+            } catch (e: Exception) {
+                _movieListState.update {
+                    it.copy(isLoading = false)
+                }
             }
         }
     }

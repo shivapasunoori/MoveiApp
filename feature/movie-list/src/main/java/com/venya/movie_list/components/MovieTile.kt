@@ -51,6 +51,7 @@ import com.venya.core_domain.model.Movie
 @Composable
 fun MovieTile(
     movie: Movie,
+    showBookMark: Boolean = true,
     onClick: () -> Unit,
     onBookMarkUpdate: () -> Unit,
 )
@@ -117,18 +118,20 @@ fun MovieTile(
             }
 
             // Bookmark Icon - Top Right Corner
-            IconButton(
-                onClick = onBookMarkUpdate,
-                modifier = Modifier
-                    .align(Alignment.TopEnd)
-                    .size(40.dp)
-            ) {
-                Icon(
-                    imageVector = if (movie.isBookMarked) Icons.Default.Bookmark else Icons.Default.BookmarkBorder,
-                    contentDescription = if (movie.isBookMarked) "Remove from bookmarks" else "Add to bookmarks",
-                    tint = if (movie.isBookMarked) Color.Red else Color.Gray,
-                    modifier = Modifier.size(24.dp)
-                )
+            if(showBookMark) {
+                IconButton(
+                    onClick = onBookMarkUpdate,
+                    modifier = Modifier
+                        .align(Alignment.TopEnd)
+                        .size(40.dp)
+                ) {
+                    Icon(
+                        imageVector = if (movie.isBookMarked) Icons.Default.Bookmark else Icons.Default.BookmarkBorder,
+                        contentDescription = if (movie.isBookMarked) "Remove from bookmarks" else "Add to bookmarks",
+                        tint = if (movie.isBookMarked) Color.Red else Color.Gray,
+                        modifier = Modifier.size(24.dp)
+                    )
+                }
             }
         }
     }

@@ -19,8 +19,10 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -53,15 +55,22 @@ fun MoviesScreen(
     MovieScreenLocal(
         state = state.value,
         onMovieClick = onMovieClick,
-        onBookMarkClick = { it ->
+        onBookMarkUpdate = { it ->
             viewModel.updateBookmark(
                 movie = it
             )
+        },
+        onBookMarkClick = {
+            onBookMarkClick()
         },
         onQueryChanged = {
             viewModel.onQueryChange(it)
         }
     )
+
+    LaunchedEffect(Unit) {
+        viewModel.loadMovies()
+    }
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -69,7 +78,8 @@ fun MoviesScreen(
 fun MovieScreenLocal(
     state: MovieListState,
     onMovieClick: (String) -> Unit,
-    onBookMarkClick: (movie: Movie) -> Unit,
+    onBookMarkClick: () -> Unit,
+    onBookMarkUpdate: (movie: Movie) -> Unit,
     onQueryChanged: (String) -> Unit = { _ -> }
 ) {
     val listState = rememberLazyListState()
@@ -84,13 +94,14 @@ fun MovieScreenLocal(
                     // You can add bookmark icon here later
                     IconButton(
                         onClick = {
-                            onBookMarkClick
+                            onBookMarkClick()
                         }
                     )
                     {
                         Icon(
                             imageVector = Icons.Default.Bookmark,
-                            contentDescription = "Bookmarks Icon"
+                            contentDescription = "Bookmarks Icon",
+                            tint = Color.Red
                         )
                     }
                 }
@@ -133,7 +144,7 @@ fun MovieScreenLocal(
                             onMovieClick(movie.id)
                         },
                         onBookMarkUpdate = {
-                            onBookMarkClick(
+                            onBookMarkUpdate(
                                 movie
                             )
                         }
@@ -150,7 +161,10 @@ fun MovieScreenPreview() {
     MovieScreenLocal(
         state = MovieListState(),
         onMovieClick = {},
-        onBookMarkClick = {_ ->
+        onBookMarkUpdate = { _ ->
+
+        },
+        onBookMarkClick = {
         },
     )
 }

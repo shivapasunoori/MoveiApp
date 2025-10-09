@@ -73,7 +73,14 @@ fun MovieApp(
 
         composable(route = "bookmarks")
         {
-            BookMarksScreen()
+            BookMarksScreen(
+                onMovieClick = { movieId ->
+                    navController.navigate("movie_details/$movieId")
+                },
+                onBackClick = {
+                    navController.popBackStack()
+                }
+            )
         }
     }
 }
