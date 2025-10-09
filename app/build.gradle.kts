@@ -48,9 +48,7 @@ dependencies {
 
     implementation(project(":core-database"))
     implementation(project(":core-network"))
-    implementation(project(":feature:movie-list"))
-    implementation(project(":feature:movie-details"))
-    implementation(project(":feature:bookmarks"))
+    implementation(project(":feature:movies"))
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
@@ -82,5 +80,11 @@ dependencies {
     implementation(libs.hilt.android)
     ksp(libs.hilt.compiler)
     implementation(libs.hilt.navigation.compose)
+
+    // Testing
+    testImplementation(libs.mockito.core)
+    testImplementation(libs.mockito.kotlin)
+    testImplementation(libs.kotlinx.coroutines.test)
+    testImplementation(libs.androidx.core.testing)
 
 }

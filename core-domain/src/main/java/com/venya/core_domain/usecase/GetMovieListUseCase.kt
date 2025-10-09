@@ -2,8 +2,7 @@ package com.venya.core_domain.usecase
 
 import com.venya.core_domain.model.Movie
 import com.venya.core_domain.repository.MovieRepository
-import kotlinx.coroutines.flow.Flow
-
+import com.venya.core_domain.util.ApiResponse
 /**
  * Copyright (c) 2025 Your Volta Services Pvt Ltd- All rights reserved.
  * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
@@ -20,7 +19,9 @@ class GetMovieListUseCase (
     private val movieRepository: MovieRepository
 )
 {
-    suspend operator fun invoke(): Flow<List<Movie>> {
-        return movieRepository.getMovies()
+    suspend operator fun invoke(): ApiResponse<List<Movie>> = try {
+        ApiResponse.Success(movieRepository.getMovies())
+    } catch (e: Exception) {
+        ApiResponse.Error(e)
     }
 }

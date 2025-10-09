@@ -2,6 +2,7 @@ package com.venya.core_domain.usecase
 
 import com.venya.core_domain.model.Movie
 import com.venya.core_domain.repository.MovieRepository
+import com.venya.core_domain.util.ApiResponse
 
 /**
  * Copyright (c) 2025 Your Volta Services Pvt Ltd- All rights reserved.
@@ -19,7 +20,9 @@ class GetMovieDetailsUseCase(
     private val movieRepository: MovieRepository
 )
 {
-    suspend operator fun invoke(movieId: String): Movie? {
-        return movieRepository.getMovieDetails(movieId)
+    suspend operator fun invoke(movieId: String): ApiResponse<Movie> = try {
+        ApiResponse.Success(movieRepository.getMovieDetails(movieId))
+    } catch (e: Exception) {
+        ApiResponse.Error(e)
     }
 }

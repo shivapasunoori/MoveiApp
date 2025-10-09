@@ -8,8 +8,7 @@ import com.venya.core_domain.repository.MovieRepository
 import com.venya.core_network.api.MovieApiService
 import com.venya.core_network.dto.MovieDto
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import javax.inject.Inject
 
@@ -29,16 +28,15 @@ class MovieRepositoryImpl @Inject constructor(
     private val apiService: MovieApiService,
     private val bookMarkMoviesDao: BookMarkMoviesDao
 ) : MovieRepository {
-    override suspend fun getMovies(): Flow<List<Movie>> {
-        return combine(
-            flow { emit(apiService.getMovies().map{ it.toMovie() }) },
-            bookMarkMoviesDao.getBookMarkedMovies()
-        ){
-            moviesFromApi, bookmarkedMovies ->
-                moviesFromApi.map { movie ->
-                    val isBookmarked = bookmarkedMovies.any { bookmarkedMovie -> bookmarkedMovie.id == movie.id }
-                    movie.copy(isBookMarked = isBookmarked)
-                }
+    override suspend fun getMovies(): List<Movie> {
+        val moviesFromApi = apiService.getMovies().map { it.toMovie() }
+        val bookmarkedMovies = bookMarkMoviesDao.getBookMarkedMovies().first()
+
+        return moviesFromApi.map { movie ->
+            val isBookmarked = bookmarkedMovies.any { bookmarkedMovie ->
+                bookmarkedMovie.id == movie.id
+            }
+            movie.copy(isBookMarked = isBookmarked)
         }
     }
 
@@ -57,11 +55,19 @@ class MovieRepositoryImpl @Inject constructor(
             posterUrl = movie.posterUrl,
             rating = movie.rating,
         )
-        bookMarkMoviesDao.addMovieToBookMarks(movie = bookMarkedMovie)
+        try {
+            bookMarkMoviesDao.addMovieToBookMarks(movie = bookMarkedMovie)
+        }catch (e: Exception){
+            e.printStackTrace()
+        }
     }
 
     override suspend fun removeMovieFromBookMarks(movieId: String) {
-        bookMarkMoviesDao.deleteMovieFromBookMarks(movieId)
+        try {
+            bookMarkMoviesDao.deleteMovieFromBookMarks(movieId)
+        }catch (e: Exception){
+            e.printStackTrace()
+        }
     }
 
     override suspend fun fetchBookmarkedMovies(): Flow<List<Movie>> {
