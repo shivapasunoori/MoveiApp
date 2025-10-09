@@ -1,7 +1,6 @@
-package com.venya.moviesapp.ui
+package com.venya.movie_detail
 
-import android.app.Application
-import dagger.hilt.android.HiltAndroidApp
+import androidx.compose.runtime.Composable
 
 /**
  * Copyright (c) 2025 Your Volta Services Pvt Ltd- All rights reserved.
@@ -13,13 +12,11 @@ import dagger.hilt.android.HiltAndroidApp
  * OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
  * WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
- * Created by Shiva Pasunoori on 08-10-2025.
+ * Created by Shiva Pasunoori on 09-10-2025.
  */
 
-@HiltAndroidApp
-class MovieApp : Application()
+@Composable
+fun MovieDetailsScreen(movieId: String)
 {
-    override fun onCreate() {
-        super.onCreate()
-    }
+
 }

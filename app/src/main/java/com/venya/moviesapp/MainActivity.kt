@@ -4,13 +4,16 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
+import androidx.navigation.NavType
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
+import com.venya.bookmarks.BookMarksScreen
+import com.venya.movie_detail.MovieDetailsScreen
+import com.venya.movie_list.MovieListScreen
+import com.venya.movie_list.MoviesScreen
 import com.venya.moviesapp.ui.theme.MoviesAppTheme
 
 class MainActivity : ComponentActivity() {
@@ -19,29 +22,45 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             MoviesAppTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
-                    )
-                }
+                MovieApp()
             }
         }
     }
 }
 
 @Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
-}
+fun MovieApp(
+) {
 
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    MoviesAppTheme {
-        Greeting("Android")
+    val navController = rememberNavController()
+    NavHost(
+        navController = navController,
+        startDestination = "movie_list"
+    ){
+        // Movie List Screen
+        // Movie Detail Screen
+        // Bookmarks Screen
+
+        composable(route = "movie_list") {
+            MoviesScreen()
+        }
+
+        composable(
+            route = "movie_details/{movieId}",
+            arguments =listOf(
+                navArgument("movieId") {
+                    type = NavType.StringType
+                }
+            )
+        )
+        { backStackEntry ->
+            val movieId = backStackEntry.arguments?.getString("movieId")?:""
+            MovieDetailsScreen(movieId)
+        }
+
+        composable(route = "bookmarks")
+        {
+            BookMarksScreen()
+        }
     }
 }
