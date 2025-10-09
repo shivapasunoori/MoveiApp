@@ -12,6 +12,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
@@ -35,8 +36,7 @@ class MovieListViewModel @Inject constructor(
     private val getMovieDetailsUseCase: GetMovieDetailsUseCase,
     private val addMovieToBookMarksUseCase: AddMovieToBookMarksUseCase,
     private val removeMovieFromBookMarksUseCase: RemoveMovieFromBookMarksUseCase
-) : ViewModel()
-{
+) : ViewModel() {
     val _movieListState = MutableStateFlow(MovieListState())
     val movieListState: StateFlow<MovieListState> = _movieListState.asStateFlow()
 
@@ -45,19 +45,18 @@ class MovieListViewModel @Inject constructor(
     }
 
 
-    internal fun loadMovies()
-    {
+    internal fun loadMovies() {
         viewModelScope.launch(Dispatchers.IO) {
             _movieListState.update {
                 it.copy(isLoading = true)
             }
-            try{
-                val movies = getMovieListUseCase()
-                _movieListState.update {
-                    it.copy(isLoading = false, movies = movies)
+            try {
+                getMovieListUseCase().collectLatest { movies ->
+                    _movieListState.update {
+                        it.copy(isLoading = false, movies = movies, filteredMovies = movies)
+                    }
                 }
-            }
-            catch (e: Exception) {
+            } catch (e: Exception) {
                 _movieListState.update {
                     it.copy(isLoading = false)
                 }
@@ -65,19 +64,17 @@ class MovieListViewModel @Inject constructor(
         }
     }
 
-    internal fun loadMovieDetails(movieId: String)
-    {
+    internal fun loadMovieDetails(movieId: String) {
         viewModelScope.launch(Dispatchers.IO) {
             _movieListState.update {
                 it.copy(isLoading = true)
             }
-            try{
+            try {
                 val movieDetails = getMovieDetailsUseCase(movieId)
                 _movieListState.update {
                     it.copy(isLoading = false, movieDetails = movieDetails)
                 }
-            }
-            catch (e: Exception) {
+            } catch (e: Exception) {
                 _movieListState.update {
                     it.copy(isLoading = false)
                 }
@@ -85,20 +82,17 @@ class MovieListViewModel @Inject constructor(
         }
     }
 
-    internal fun onQueryChange(query: String)
-    {
+    internal fun onQueryChange(query: String) {
         _movieListState.update {
             it.copy(searchQuery = query)
         }
         filterMovies()
     }
 
-    internal fun filterMovies()
-    {
+    internal fun filterMovies() {
         val query = _movieListState.value.searchQuery.lowercase()
         val allMovies = _movieListState.value.movies
-        if (query.isEmpty())
-        {
+        if (query.isEmpty()) {
             _movieListState.update {
                 it.copy(filteredMovies = allMovies)
             }
@@ -113,27 +107,34 @@ class MovieListViewModel @Inject constructor(
         }
     }
 
-    internal fun updateBookmark(isBookmarked: Boolean,movie: Movie)
-    {
-        if(isBookmarked){
+    internal fun updateBookmark(movie: Movie) {
+        if (movie.isBookMarked) {
             removeMovieFromBookMarks(movie.id)
-        }
-        else{
+        } else {
             addMovieToBookMarks(movie)
         }
     }
 
-    internal fun addMovieToBookMarks(movie: Movie)
-    {
-        viewModelScope.launch(Dispatchers.IO)  {
+    internal fun addMovieToBookMarks(movie: Movie) {
+        viewModelScope.launch(Dispatchers.IO) {
             addMovieToBookMarksUseCase(movie)
+            _movieListState.update {
+                it.copy(
+                    movieDetails = _movieListState.value.movieDetails?.copy(isBookMarked = true)
+                )
+            }
+
         }
     }
 
-    internal fun removeMovieFromBookMarks(movieId: String)
-    {
-        viewModelScope.launch(Dispatchers.IO)  {
+    internal fun removeMovieFromBookMarks(movieId: String) {
+        viewModelScope.launch(Dispatchers.IO) {
             removeMovieFromBookMarksUseCase(movieId)
+            _movieListState.update {
+                it.copy(
+                    movieDetails = _movieListState.value.movieDetails?.copy(isBookMarked = false)
+                )
+            }
         }
     }
 }

@@ -8,6 +8,8 @@ import com.venya.core_domain.repository.MovieRepository
 import com.venya.core_network.api.MovieApiService
 import com.venya.core_network.dto.MovieDto
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.map
 import javax.inject.Inject
 
@@ -27,16 +29,24 @@ class MovieRepositoryImpl @Inject constructor(
     private val apiService: MovieApiService,
     private val bookMarkMoviesDao: BookMarkMoviesDao
 ) : MovieRepository {
-    override suspend fun getMovies(): List<Movie> {
-        val moviesList: List<MovieDto> = apiService.getMovies()
-        return moviesList.map {
-            it.toMovie()
+    override suspend fun getMovies(): Flow<List<Movie>> {
+        return combine(
+            flow { emit(apiService.getMovies().map{ it.toMovie() }) },
+            bookMarkMoviesDao.getBookMarkedMovies()
+        ){
+            moviesFromApi, bookmarkedMovies ->
+                moviesFromApi.map { movie ->
+                    val isBookmarked = bookmarkedMovies.any { bookmarkedMovie -> bookmarkedMovie.id == movie.id }
+                    movie.copy(isBookMarked = isBookmarked)
+                }
         }
     }
 
     override suspend fun getMovieDetails(id: String): Movie {
         val movieDto: MovieDto = apiService.getMovieDetails(id)
-        return movieDto.toMovie()
+        val movie = movieDto.toMovie()
+        val isBookMarked = bookMarkMoviesDao.isMovieBookmarked(id)
+        return movie.copy(isBookMarked = isBookMarked)
     }
 
     override suspend fun addMovieToBookMarks(movie: Movie) {

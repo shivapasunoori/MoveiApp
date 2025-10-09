@@ -12,6 +12,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Bookmark
+import androidx.compose.material.icons.filled.BookmarkBorder
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material.icons.filled.Star
@@ -49,7 +51,6 @@ import com.venya.core_domain.model.Movie
 @Composable
 fun MovieTile(
     movie: Movie,
-    isBookmarked: Boolean,
     onClick: () -> Unit,
     onBookMarkUpdate: () -> Unit,
 )
@@ -123,9 +124,9 @@ fun MovieTile(
                     .size(40.dp)
             ) {
                 Icon(
-                    imageVector = if (isBookmarked) Icons.Default.Favorite else Icons.Default.FavoriteBorder,
-                    contentDescription = if (isBookmarked) "Remove from bookmarks" else "Add to bookmarks",
-                    tint = if (isBookmarked) Color.Red else Color.Gray,
+                    imageVector = if (movie.isBookMarked) Icons.Default.Bookmark else Icons.Default.BookmarkBorder,
+                    contentDescription = if (movie.isBookMarked) "Remove from bookmarks" else "Add to bookmarks",
+                    tint = if (movie.isBookMarked) Color.Red else Color.Gray,
                     modifier = Modifier.size(24.dp)
                 )
             }
@@ -150,7 +151,6 @@ fun MovieTilePreview() {
 
     MovieTile(
         movie = sampleMovie,
-        isBookmarked = true,
         onClick = {},
         onBookMarkUpdate = {}
     )

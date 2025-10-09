@@ -8,12 +8,15 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.Bookmark
+import androidx.compose.material.icons.filled.BookmarkBorder
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -69,7 +72,10 @@ fun MovieDetailsScreen(
 
     MovieDetailScreenLocal(
         state = state,
-        onBackClick = onBackClick
+        onBackClick = onBackClick,
+        onBookMarkUpdate = {
+            viewModel.updateBookmark(movie = it)
+        }
     )
 }
 
@@ -77,7 +83,8 @@ fun MovieDetailsScreen(
 @Composable
 fun MovieDetailScreenLocal(
     state: MovieListState,
-    onBackClick: () -> Unit
+    onBackClick: () -> Unit,
+    onBookMarkUpdate:(movie: Movie) -> Unit
 ) {
     Scaffold(
         topBar = {
@@ -86,7 +93,20 @@ fun MovieDetailScreenLocal(
                     Text(text  = state.movieDetails?.title ?: "Movie Details")
                 },
                 actions = {
-
+                    state.movieDetails?.let { movie ->
+                        IconButton(
+                            onClick = {
+                                onBookMarkUpdate(movie)
+                            }
+                        ) {
+                            Icon(
+                                imageVector = if (movie.isBookMarked) Icons.Default.Bookmark else Icons.Default.BookmarkBorder,
+                                contentDescription = if (movie.isBookMarked) "Remove from bookmarks" else "Add to bookmarks",
+                                tint = if (movie.isBookMarked) Color.Red else Color.Gray,
+                                modifier = Modifier.size(24.dp)
+                            )
+                        }
+                    }
                 },
                 navigationIcon = {
                     IconButton(onClick = {
@@ -239,6 +259,7 @@ fun ContentRow(label: String, value: String) {
 fun MovieDetailScreenPreview() {
     MovieDetailScreenLocal(
         state = MovieListState(),
-        onBackClick = {}
+        onBackClick = {},
+        onBookMarkUpdate = {}
     )
 }

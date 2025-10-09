@@ -32,4 +32,10 @@ interface BookMarkMoviesDao
 
     @Query("SELECT * FROM bookmarked_movies")
     fun getBookMarkedMovies(): Flow<List<BookMarkedMovie>>
+
+    @Query("SELECT id FROM bookmarked_movies")
+    suspend fun getAllBookmarkedMovieIds(): List<String>
+
+    @Query("SELECT EXISTS(SELECT * FROM bookmarked_movies WHERE id = :movieId)")
+    suspend fun isMovieBookmarked(movieId: String): Boolean
 }

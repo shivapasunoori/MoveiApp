@@ -21,5 +21,6 @@ data class Movie(
     val posterUrl: String,
     val genre: String?,
     val director: String?,
-    val cast: String?
+    val cast: String?,
+    val isBookMarked: Boolean = false
 )

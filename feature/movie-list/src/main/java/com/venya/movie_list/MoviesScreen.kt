@@ -53,9 +53,8 @@ fun MoviesScreen(
     MovieScreenLocal(
         state = state.value,
         onMovieClick = onMovieClick,
-        onBookMarkClick = { isBookmarked, it ->
+        onBookMarkClick = { it ->
             viewModel.updateBookmark(
-                isBookmarked = isBookmarked,
                 movie = it
             )
         },
@@ -70,7 +69,7 @@ fun MoviesScreen(
 fun MovieScreenLocal(
     state: MovieListState,
     onMovieClick: (String) -> Unit,
-    onBookMarkClick: (isBookmarked: Boolean, movie: Movie) -> Unit,
+    onBookMarkClick: (movie: Movie) -> Unit,
     onQueryChanged: (String) -> Unit = { _ -> }
 ) {
     val listState = rememberLazyListState()
@@ -127,16 +126,14 @@ fun MovieScreenLocal(
                 state = listState,
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                items(state.movies) { movie ->
+                items(state.filteredMovies) { movie ->
                     MovieTile(
                         movie = movie,
-                        isBookmarked = false,
                         onClick = {
                             onMovieClick(movie.id)
                         },
                         onBookMarkUpdate = {
                             onBookMarkClick(
-                                true,
                                 movie
                             )
                         }
@@ -153,7 +150,7 @@ fun MovieScreenPreview() {
     MovieScreenLocal(
         state = MovieListState(),
         onMovieClick = {},
-        onBookMarkClick = { _, _ ->
-        }
+        onBookMarkClick = {_ ->
+        },
     )
 }

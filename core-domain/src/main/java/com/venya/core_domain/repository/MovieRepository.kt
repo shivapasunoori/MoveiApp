@@ -17,7 +17,7 @@ import kotlinx.coroutines.flow.Flow
  */
 interface MovieRepository
 {
-    suspend fun getMovies(): List<Movie>
+    suspend fun getMovies(): Flow<List<Movie>>
 
     suspend fun getMovieDetails(id: String): Movie
 

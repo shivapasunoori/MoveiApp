@@ -2,6 +2,7 @@ package com.venya.core_domain.usecase
 
 import com.venya.core_domain.model.Movie
 import com.venya.core_domain.repository.MovieRepository
+import kotlinx.coroutines.flow.Flow
 
 /**
  * Copyright (c) 2025 Your Volta Services Pvt Ltd- All rights reserved.
@@ -19,7 +20,7 @@ class GetMovieListUseCase (
     private val movieRepository: MovieRepository
 )
 {
-    suspend operator fun invoke(): List<Movie> {
+    suspend operator fun invoke(): Flow<List<Movie>> {
         return movieRepository.getMovies()
     }
 }
